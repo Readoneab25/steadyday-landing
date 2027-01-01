@@ -213,3 +213,12 @@ body.sidebar-open{overflow:hidden}
   .story-copy p{font-size:12px;line-height:1.35}
   .screen-frame{max-width:min(45vw,310px)}
 }
+
+
+/* Compact fixed header: preserve clear space below it for every anchored section. */
+.topbar{height:62px!important;padding-top:0;padding-bottom:0}
+html{scroll-padding-top:62px}
+@media(max-width:620px){
+  .topbar{height:56px!important}
+  html{scroll-padding-top:56px}
+}

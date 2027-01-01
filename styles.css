@@ -222,3 +222,38 @@ html{scroll-padding-top:62px}
   .topbar{height:56px!important}
   html{scroll-padding-top:56px}
 }
+
+
+/* Larger experience device and feature previews; lower the experience phone slightly. */
+@media (min-width:761px){
+  .screen-stage{height:100%;overflow:visible}
+  .screen-frame{
+    max-height:84svh;
+    max-width:min(43vw,520px);
+    transform:translateY(20px) scale(1.07)!important;
+    transform-origin:center center;
+  }
+}
+@media (min-width:621px) and (max-width:760px){
+  .screen-frame{
+    max-width:min(60vw,430px);
+    transform:translateY(10px) scale(1.04)!important;
+    transform-origin:center center;
+  }
+}
+.feature-grid article{min-height:455px}
+.feature-grid img{
+  width:70%;
+  height:245px;
+  max-width:230px;
+  object-fit:cover;
+  object-position:top;
+}
+@media(max-width:620px){
+  .feature-grid article{min-height:425px}
+  .feature-grid img{
+    width:68%;
+    height:235px;
+    max-width:220px;
+  }
+}

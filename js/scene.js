@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 export const MODEL_URL='./assets/product.glb'; // Replace this file with your own model.
-let renderer,scene,camera,product,mixer,pmrem,envTarget,disposed=false,canvas;
+let renderer,scene,camera,product,mixer,pmrem,envTarget,disposed=false,canvas,baseCameraX=0,baseCameraY=0,pointerX=0,pointerY=0,clipActions=[];
 function placeholder(){
  const g=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(2.05,4.25,.22),new THREE.MeshPhysicalMaterial({color:0x202923,metalness:.86,roughness:.2,clearcoat:1}));g.add(body);
  const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.94,4.12),new THREE.MeshBasicMaterial({color:0xe9eee9}));screen.position.z=.119;g.add(screen);
@@ -20,10 +20,10 @@ export async function createScene(target,onProgress=()=>{}){
  pmrem=new THREE.PMREMGenerator(renderer);envTarget=pmrem.fromScene(new RoomEnvironment(),.04);scene.environment=envTarget.texture;
  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.45,.008,5,128),new THREE.MeshBasicMaterial({color:0x638a70,transparent:true,opacity:.55}));ring.rotation.x=1.22;ring.position.z=-.8;scene.add(ring);
  product=new THREE.Group();scene.add(product);
- try{const gltf=await new GLTFLoader().loadAsync(MODEL_URL,e=>{if(e.total)onProgress(e.loaded/e.total)});if(disposed)return{model:'cancelled',duration:0};fit(gltf.scene);product.add(gltf.scene);let duration=0;if(gltf.animations.length){mixer=new THREE.AnimationMixer(gltf.scene);duration=Math.max(...gltf.animations.map(c=>c.duration))}resize();render();return{model:'glb',duration,clips:gltf.animations.length}}
+ try{const gltf=await new GLTFLoader().loadAsync(MODEL_URL,e=>{if(e.total)onProgress(e.loaded/e.total)});if(disposed)return{model:'cancelled',duration:0};fit(gltf.scene);product.add(gltf.scene);let duration=0;if(gltf.animations.length){mixer=new THREE.AnimationMixer(gltf.scene);clipActions=gltf.animations.map(clip=>{const action=mixer.clipAction(clip);action.play();action.paused=true;return action});duration=Math.max(...gltf.animations.map(c=>c.duration))}resize();render();return{model:'glb',duration,clips:gltf.animations.length}}
  catch(error){console.info('GLB unavailable; using procedural placeholder.',error?.message||error);product.add(placeholder());onProgress(1);resize();render();return{model:'placeholder',duration:0,clips:0}}
 }
 export function resize(){if(!renderer||!camera)return;const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.15:1.5));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-export function applyPose(p){if(!product||!camera)return;product.position.set(p.x,p.y,p.z);product.rotation.set(p.rx,p.ry,p.rz);product.scale.setScalar(p.scale);camera.position.set(p.cx,p.cy,p.cz);camera.lookAt(p.tx,p.ty,p.tz);camera.fov=p.fov;camera.updateProjectionMatrix();if(mixer&&p.clipDuration>0)mixer.setTime(p.progress*p.clipDuration);render()}
+export function setPointer(x,y){pointerX=x;pointerY=y}\nexport function applyPose(p){if(!product||!camera)return;product.position.set(p.x,p.y,p.z);product.rotation.set(p.rx+pointerY*.025,p.ry+pointerX*.035,p.rz);product.scale.setScalar(p.scale);camera.position.set(p.cx+pointerX*.12,p.cy-pointerY*.08,p.cz);camera.lookAt(p.tx,p.ty,p.tz);camera.fov=p.fov;camera.updateProjectionMatrix();if(mixer&&p.clipDuration>0){mixer.setTime(p.progress*p.clipDuration)}render()}
 export function render(){if(renderer&&!disposed)renderer.render(scene,camera)}
 export function destroy(){disposed=true;envTarget?.dispose();pmrem?.dispose();scene?.traverse(o=>{o.geometry?.dispose();if(o.material)for(const m of(Array.isArray(o.material)?o.material:[o.material])){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose()}});renderer?.dispose();renderer?.forceContextLoss()}

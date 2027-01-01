@@ -257,3 +257,15 @@ html{scroll-padding-top:62px}
     max-width:220px;
   }
 }
+
+
+/* Lower the Steadyday Experience phone screenshots a little further. */
+@media (min-width:761px){
+  .screen-frame{transform:translateY(42px) scale(1.07)!important}
+}
+@media (min-width:621px) and (max-width:760px){
+  .screen-frame{transform:translateY(26px) scale(1.04)!important}
+}
+@media (max-width:620px){
+  .screen-frame{transform:translateY(14px)!important}
+}

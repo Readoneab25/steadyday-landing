@@ -1,0 +1,8 @@
+{
+  "status": "preparing",
+  "version": "latest",
+  "apkUrl": "./steadyday.apk",
+  "sha256": "82c303eb9783626252b06a69aabb9d1254d442f1f2a2f2cf1149dc57f3ec1778",
+  "sizeBytes": 4981729,
+  "sourceCommit": "d5184d30213e707139215cd4514533af05fc4854"
+}

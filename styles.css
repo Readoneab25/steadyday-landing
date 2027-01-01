@@ -71,3 +71,53 @@ html{scroll-padding-top:76px}
  .experience-track{height:1000vh;margin-top:-100vh}
  .features,.offline{background-size:15px 15px}
 }
+
+/* Signature slide-out navigation — dotted Steadyday surface, Roboto UI and pixel labels. */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 7vw}
+.menu-trigger{display:flex;align-items:center;gap:11px;border:1px solid #d9ded9;border-radius:999px;background:#fff;padding:11px 16px;color:#18231d;font:700 10px var(--pixel);letter-spacing:0;box-shadow:0 5px 18px #17251a0c;transition:background .2s,border-color .2s,transform .2s}
+.menu-trigger:hover{background:#e8eee9;border-color:#aab8ad;transform:translateY(-1px)}
+.menu-trigger svg,.sidebar-close svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-scrim{position:fixed;inset:0;z-index:80;background:#07100bd1;backdrop-filter:blur(5px);opacity:0;transition:opacity .3s}
+.sidebar-scrim:not([hidden]){display:block;opacity:1}
+.site-sidebar{position:fixed;z-index:81;inset:0 0 0 auto;width:min(390px,88vw);padding:30px 30px 25px;background-color:#f4f5f2;background-image:radial-gradient(circle,#d9dbe1 1.25px,transparent 1.5px);background-size:15px 15px;box-shadow:-25px 0 80px #0003;display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility .38s}
+.site-sidebar.is-open{transform:translateX(0);visibility:visible}
+.sidebar-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:30px;border-bottom:1px solid #d9ded9}
+.sidebar-top .brand{display:flex;align-items:center;gap:9px;color:#14231a;text-decoration:none}
+.sidebar-top .brand img{width:31px;height:31px;border-radius:9px}
+.sidebar-close{width:42px;height:42px;border:1px solid #d7ded8;border-radius:50%;background:#fff;display:grid;place-items:center;color:#26372b}
+.sidebar-caption{margin:34px 0 14px 5px;font:9px var(--pixel);color:#78847b}
+.sidebar-nav{display:grid;gap:9px}
+.sidebar-nav a{display:grid;grid-template-columns:43px 1fr auto;align-items:center;gap:13px;padding:14px 12px;border:1px solid transparent;border-radius:16px;color:#17251c;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.sidebar-nav a:hover,.sidebar-nav a:focus-visible{background:#e7eee8;border-color:#d1ded4;transform:translateX(-3px)}
+.nav-symbol{width:41px;height:41px;border-radius:12px;background:#e4ece5;color:#176b5b;display:grid;place-items:center}
+.nav-symbol svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-nav b{display:block;font-size:15px;font-weight:700}
+.sidebar-nav small{display:block;margin-top:4px;font-size:11px;color:#758078}
+.sidebar-nav i{font:9px var(--pixel);font-style:normal;color:#8a958d}
+.sidebar-bottom{margin-top:auto;padding:19px 5px 4px;border-top:1px solid #d9ded9;display:grid;grid-template-columns:10px 1fr;gap:9px;align-items:center;font:8px var(--pixel);color:#6e7c72}
+.sidebar-bottom small{grid-column:2;font:8px var(--pixel);color:#9aa49c}
+.sidebar-dot{width:7px;height:7px;border-radius:50%;background:#df443d;box-shadow:0 0 0 4px #df443d1c}
+body.sidebar-open{overflow:hidden}
+@media(max-width:620px){
+ .topbar{height:66px;padding:0 6vw}
+ .menu-trigger{padding:10px 13px;font-size:9px}
+ .site-sidebar{width:min(360px,88vw);padding:24px 22px 20px}
+ .experience-sticky{padding:78px 6vw 22px}
+ .experience-grid{height:calc(100% - 78px);grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:0}
+ .story-copy h2{font-size:clamp(35px,9vw,48px);margin:8px 0}
+ .story-copy p{font-size:12px;line-height:1.55;max-width:340px}
+ .screen-stage{height:100%;min-height:0;overflow:visible}
+ .screen-frame{height:100%;max-height:none;width:auto;max-width:84vw;padding:5px;transform:scale(1.12)!important;transform-origin:center center}
+ .screen-frame img{border-radius:11px}
+ .side-index{right:-9px}
+ .experience-foot{bottom:12px}
+}
+@media(max-height:700px) and (max-width:620px){
+ .experience-sticky{padding-top:70px;padding-bottom:18px}
+ .experience-grid{height:calc(100% - 70px)}
+ .story-copy h2{font-size:34px;margin:5px 0}
+ .story-copy p{font-size:11px;line-height:1.35}
+ .screen-frame{transform:scale(1.04)!important}
+ .experience-foot{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.site-sidebar,.sidebar-scrim,.menu-trigger,.sidebar-nav a{transition:none}}

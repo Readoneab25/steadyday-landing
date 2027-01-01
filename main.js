@@ -18,3 +18,24 @@ $('#year').textContent=new Date().getFullYear();show(0);initScroll();window.addE
 /* Keep the presentation clean: no text-selection cursor or browser context menu. */
 document.addEventListener('contextmenu',event=>event.preventDefault());
 document.addEventListener('copy',event=>event.preventDefault());
+
+/* Accessible sidebar navigation: close on link, backdrop, Escape and after navigation. */
+const menuButton=document.getElementById('menu-trigger');
+const sidebar=document.getElementById('site-sidebar');
+const sidebarScrim=document.getElementById('sidebar-scrim');
+const closeButton=document.getElementById('sidebar-close');
+function setSidebar(open){
+  sidebar.classList.toggle('is-open',open);
+  sidebar.setAttribute('aria-hidden',String(!open));
+  sidebar.inert=!open;
+  menuButton.setAttribute('aria-expanded',String(open));
+  menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  sidebarScrim.hidden=!open;
+  document.body.classList.toggle('sidebar-open',open);
+  if(open) closeButton.focus(); else menuButton.focus();
+}
+menuButton.addEventListener('click',()=>setSidebar(!sidebar.classList.contains('is-open')));
+closeButton.addEventListener('click',()=>setSidebar(false));
+sidebarScrim.addEventListener('click',()=>setSidebar(false));
+sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setSidebar(false)));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&sidebar.classList.contains('is-open'))setSidebar(false)});

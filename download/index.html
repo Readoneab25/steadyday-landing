@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f5f2">
+<meta name="description" content="Download the latest Steadyday Android app.">
+<title>Download Steadyday</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f2;--fg:#18231f;--muted:#66736d;--card:#fff;--line:#dce3de;--green:#176b5b}
+@media(prefers-color-scheme:dark){:root{--bg:#101613;--fg:#edf4ef;--muted:#a5b4aa;--card:#1a2420;--line:#34433b;--green:#5cc7ae}}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,520px);text-align:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,7vw,52px);box-shadow:0 18px 60px #0000000d}
+img{width:72px;height:72px;border-radius:18px}h1{font-size:clamp(32px,8vw,46px);letter-spacing:-.05em;line-height:1.05;margin:22px 0 12px}p{color:var(--muted);margin:0 auto 22px;max-width:38ch}
+#status{font-size:14px;margin:24px 0 16px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:700}.button[hidden]{display:none}.meta{font-size:12px;color:var(--muted);margin-top:18px}a.back{display:inline-block;margin-top:24px;color:var(--muted);font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<img src="../icon-192.png" alt="Steadyday app icon">
+<h1>Your day,<br>in good order.</h1>
+<p>Get Steadyday for Android and bring your schedule, tasks and daily plans with you.</p>
+<p id="status" role="status">Checking the latest build…</p>
+<a class="button" id="download" hidden href="./steadyday.apk" download>Download Steadyday APK ↓</a>
+<div class="meta" id="meta"></div>
+<a class="back" href="../">← Back to Steadyday</a>
+</main>
+<script>
+fetch("./release.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("release metadata unavailable");return r.json()}).then(d=>{
+ const ready=d.status==="ready";
+ document.getElementById("status").textContent=ready?"Latest Android build: "+(d.version||"Steadyday"):"The APK is being prepared. Please check back shortly.";
+ document.getElementById("download").hidden=!ready;
+ document.getElementById("meta").textContent=ready&&d.sizeBytes?((d.sizeBytes/1048576).toFixed(2)+" MB · Android APK"):"";
+}).catch(()=>{document.getElementById("status").textContent="Download information is temporarily unavailable."});
+</script>
+</body>
+</html>

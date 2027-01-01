@@ -29,3 +29,45 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
 .screen-stage{perspective:none}
 .screen-frame{transform:none!important;border-radius:18px 18px 7px 7px}
 .screen-frame img{border-radius:12px 12px 3px 3px}
+
+/* Match the actual Steadyday app: Roboto interface text, Silkscreen pixel labels and dotted canvas. */
+:root{--sans:"Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--pixel:"Silkscreen","Courier New",monospace}
+body{font-family:var(--sans);background-color:#f4f5f8;background-image:radial-gradient(circle,#d9dbe1 1.35px,transparent 1.5px);background-size:15px 15px}
+.topbar{position:fixed!important;top:0;left:0;right:0;z-index:50;height:76px;background:#f4f5f2eF;box-shadow:0 1px 0 #11110b}
+html{scroll-padding-top:76px}
+.hero,.features,.offline{background-color:transparent;background-image:radial-gradient(circle,#d9dbe1 1.3px,transparent 1.5px);background-size:15px 15px}
+.hero{background-image:radial-gradient(circle,#d9dbe1 1.3px,transparent 1.5px),radial-gradient(ellipse at 76% 50%,#dce8df 0,transparent 43%);background-size:15px 15px,auto}
+.hero:after{display:none}
+.experience-sticky{height:100vh;min-height:0;top:0;padding-top:105px;background-color:#101512;background-image:radial-gradient(circle,#28332c 1.25px,transparent 1.5px),radial-gradient(ellipse at 72% 46%,#24392d,#101512 55%,#0b0e0c);background-size:15px 15px,auto}
+.experience-track{height:850vh;margin-top:-100vh}
+.features{background-color:#f4f5f8}
+.offline{background-color:#eceff0}
+.download{background-image:radial-gradient(circle,#28332c 1.2px,transparent 1.5px);background-size:15px 15px}
+.topbar nav,.top-cta,.quiet-link,.web-link{font-size:13px}
+.hero-copy>p,.offline p,.section-intro>p{font-size:15px}
+.float-chip b{font-size:11px}.float-chip small{font-size:10px}
+.story-copy p{font-size:15px;line-height:1.8}
+.story-copy small,.experience-head,.experience-foot,.side-index,.hero-foot,.hero-bottom,.eyebrow,.section-intro>small,.feature-grid article>span,.offline small,.download>small{font-size:9px}
+.feature-grid p{font-size:13px;line-height:1.8}
+.feature-grid h3{font-size:22px}
+.story-copy h2{font-family:var(--sans)}
+.brand{font-family:var(--pixel)!important;font-size:13px;letter-spacing:-1.5px}
+.eyebrow,.hero-foot,.hero-bottom,.experience-head,.experience-foot,.story-copy small,.side-index,.section-intro>small,.feature-grid article>span,.offline small,.download>small{font-family:var(--pixel);letter-spacing:0}
+.ui-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.scroll-mark{width:42px;height:12px;fill:#9be2b7;vertical-align:middle}
+.chip-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chip-icon.red svg{fill:currentColor;stroke:none}
+.feature-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feature-icon{display:flex;align-items:center;justify-content:flex-start}
+.button,.top-cta{gap:13px}
+@media(max-width:620px){
+ html{scroll-padding-top:66px}
+ .topbar{height:66px}
+ .hero{padding-top:125px}
+ .experience-sticky{height:100vh;min-height:0;padding:86px 7vw 25px}
+ .experience-grid{height:calc(100% - 90px)}
+ .story-copy p{font-size:13px;line-height:1.65}
+ .experience-head,.experience-foot,.side-index{font-size:8px}
+ .experience-track{height:1000vh;margin-top:-100vh}
+ .features,.offline{background-size:15px 15px}
+}

@@ -14,3 +14,7 @@ const $=s=>document.querySelector(s),img=$('#story-image'),frame=$('#screen-fram
 function show(i){i=Math.max(0,Math.min(shots.length-1,i));if(i===active)return;active=i;const d=shots[i];frame.classList.add('changing');setTimeout(()=>{img.src='./'+d.file;img.alt=d.title+' '+d.em;$('#story-title').innerHTML=d.title+'<br><em>'+d.em+'</em>';$('#story-desc').textContent=d.desc;$('#story-kicker').textContent=d.kicker;$('#side-index').textContent=d.label;$('#count').textContent=String(i+1).padStart(2,'0')+' / 10';$('#progress').style.width=((i+1)/10*100)+'%';frame.classList.remove('changing')},160)}
 function initScroll(){if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches){show(0);return}gsap.registerPlugin(ScrollTrigger);trigger=ScrollTrigger.create({trigger:'.experience',start:'top top',end:'bottom bottom',scrub:.65,onUpdate:s=>show(Math.min(9,Math.floor(s.progress*10)))})}
 $('#year').textContent=new Date().getFullYear();show(0);initScroll();window.addEventListener('load',()=>ScrollTrigger?.refresh?.(),{once:true});window.addEventListener('pagehide',()=>trigger?.kill(),{once:true});
+
+/* Keep the presentation clean: no text-selection cursor or browser context menu. */
+document.addEventListener('contextmenu',event=>event.preventDefault());
+document.addEventListener('copy',event=>event.preventDefault());

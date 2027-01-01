@@ -46,13 +46,14 @@ function makePhone() {
 }
 function resize(){if(!renderer||!canvas)return;const rect=canvas.getBoundingClientRect();const w=Math.max(1,rect.width),h=Math.max(1,rect.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 function render(){frameId=requestAnimationFrame(render);if(!reducedMotion){phone.rotation.y+=(pointer.x*.24+scrollState.progress*.42-phone.rotation.y)*.035;phone.rotation.x+=(-pointer.y*.13+Math.sin(scrollState.progress*3)*.08-phone.rotation.x)*.035;phone.position.y=Math.sin(performance.now()*.00055)*.07-scrollState.progress*.18;phone.rotation.z=Math.sin(scrollState.progress*2)*.06;}renderer.render(scene,camera);}
-if(canvas && !reducedMotion && window.matchMedia('(max-width: 650px)').matches===false || (canvas && !reducedMotion)) {
+if (canvas && !reducedMotion) {
   try { makePhone(); render(); window.addEventListener('resize',resize,{passive:true}); window.addEventListener('pointermove',e=>{pointer.x=(e.clientX/innerWidth-.5)*2;pointer.y=(e.clientY/innerHeight-.5)*2;},{passive:true}); }
   catch(error){console.warn('3D scene unavailable; the page remains fully usable.',error);if(renderer)renderer.dispose();}
 } else if(canvas) { canvas.style.display='none'; }
 
 if(window.gsap && window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',onUpdate:self=>{scrollState.progress=self.progress;}});
   gsap.utils.toArray('.section-kicker,.feature-card,.screen-card,.together-copy,.offline-copy').forEach((el)=>{
     gsap.fromTo(el,{y:24,opacity:0},{y:0,opacity:1,duration:.75,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
   });

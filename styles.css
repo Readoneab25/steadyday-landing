@@ -146,3 +146,70 @@ body.sidebar-open{overflow:hidden}
  .screen-frame{max-height:64svh}
  .experience-foot{bottom:9px;font-size:8px}
 }
+
+
+/* Experience panel: give the phone a dedicated row at tablet widths so copy never overlaps it. */
+@media (min-width:621px) and (max-width:760px){
+  .experience-sticky{
+    height:100svh;
+    min-height:0;
+    padding:82px 6vw 34px;
+  }
+  .experience-grid{
+    height:calc(100% - 68px);
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    align-items:stretch;
+    gap:8px;
+  }
+  .story-copy{
+    max-width:100%;
+    padding:4px 0 0;
+  }
+  .story-copy h2{
+    font-size:clamp(34px,5.2vw,46px);
+    line-height:1;
+    margin:8px 0 9px;
+  }
+  .story-copy p{
+    max-width:560px;
+    font-size:13px;
+    line-height:1.45;
+  }
+  .story-controls{display:none}
+  .screen-stage{
+    height:100%;
+    min-height:0;
+    overflow:visible;
+  }
+  .screen-frame{
+    height:100%;
+    max-height:100%;
+    max-width:min(54vw,390px);
+    width:auto;
+    padding:6px;
+    transform:none!important;
+  }
+  .experience-foot{bottom:9px}
+}
+
+/* Larger desktop: increase the real app screen while keeping the full device visible. */
+@media (min-width:761px){
+  .experience-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:3%}
+  .screen-stage{height:96%;min-height:0}
+  .screen-frame{
+    height:100%;
+    max-height:78svh;
+    max-width:min(39vw,470px);
+    width:auto;
+  }
+}
+
+/* Short tablet/laptop viewports: protect both the story copy and device from clipping. */
+@media (min-width:621px) and (max-width:760px) and (max-height:760px){
+  .experience-sticky{padding-top:72px;padding-bottom:30px}
+  .experience-grid{height:calc(100% - 60px);gap:5px}
+  .story-copy h2{font-size:clamp(30px,4.6vw,39px);margin:5px 0 6px}
+  .story-copy p{font-size:12px;line-height:1.35}
+  .screen-frame{max-width:min(45vw,310px)}
+}

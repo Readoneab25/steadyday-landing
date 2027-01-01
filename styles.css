@@ -21,3 +21,11 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
 .screen-frame{will-change:transform}
 ::selection{background:#176b5b;color:#fff}
 @media(max-width:620px){.hero-screen{transform:none}.screen-frame{transform:none}}
+
+/* Keep the device geometry flat: no skew, perspective or curved lower edge. */
+.hero-art{perspective:none}
+.hero-screen{transform:none!important;border-radius:20px 20px 8px 8px}
+.hero-screen img{border-radius:14px 14px 3px 3px}
+.screen-stage{perspective:none}
+.screen-frame{transform:none!important;border-radius:18px 18px 7px 7px}
+.screen-frame img{border-radius:12px 12px 3px 3px}

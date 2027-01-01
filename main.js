@@ -6,9 +6,9 @@ const shots=[
 {file:'Screenshot_20270101-154648.png',title:'Show up',em:'and track it.',desc:'Keep attendance records for your courses.',label:'TOOLS / ATTENDANCE',kicker:'05 / ATTENDANCE'},
 {file:'Screenshot_20270101-154654.png',title:'Make time',em:'to focus.',desc:'Use the Focus timer to support your study sessions.',label:'TOOLS / FOCUS',kicker:'06 / FOCUS'},
 {file:'Screenshot_20270101-154705.png',title:'Find time',em:'together.',desc:'Free Together helps friends find when everyone is free.',label:'TOOLS / FREE TOGETHER',kicker:'07 / FRIENDS'},
-{file:'Screenshot_20270101-154725.png',title:'Your progress',em:'in one place.',desc:'See your Premium plan and the tools available in Steadyday.',label:'SETTINGS / PREMIUM',kicker:'08 / PREMIUM'},
+{file:'Screenshot_20270101-154927.png',title:'A look that feels',em:'like yours.',desc:'Switch between light and dark themes in Steadyday.',label:'SCHEDULE / DARK THEME',kicker:'08 / YOUR STYLE'},
 {file:'Screenshot_20270101-154729.png',title:'Alarms that use',em:'your Clock app.',desc:'Steadyday hands alarm setup to your phone’s Clock app.',label:'SETTINGS / CLOCK',kicker:'09 / ALARMS'},
-{file:'Screenshot_20270101-154927.png',title:'A look that feels',em:'like yours.',desc:'Switch between light and dark themes in Steadyday.',label:'SCHEDULE / DARK THEME',kicker:'10 / YOUR STYLE'}
+{file:'Screenshot_20270101-154619.png',title:'Your day,',em:'your way.',desc:'Keep your saved schedule available when you are offline.',label:'SCHEDULE / TODAY',kicker:'10 / READY WHEN YOU ARE'}
 ];
 const $=s=>document.querySelector(s),img=$('#story-image'),frame=$('#screen-frame');let active=-1,trigger=null;
 function show(i){i=Math.max(0,Math.min(shots.length-1,i));if(i===active)return;active=i;const d=shots[i];frame.classList.add('changing');setTimeout(()=>{img.src='./'+d.file;img.alt=d.title+' '+d.em;$('#story-title').innerHTML=d.title+'<br><em>'+d.em+'</em>';$('#story-desc').textContent=d.desc;$('#story-kicker').textContent=d.kicker;$('#side-index').textContent=d.label;$('#count').textContent=String(i+1).padStart(2,'0')+' / 10';$('#progress').style.width=((i+1)/10*100)+'%';frame.classList.remove('changing')},160)}
